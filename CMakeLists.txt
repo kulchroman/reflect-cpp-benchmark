@@ -5,10 +5,31 @@ project(test-reflection-performance LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(test-reflection-performance main.cpp)
+add_executable(${CMAKE_PROJECT_NAME} main.cpp)
+
+include(FetchContent)
+
+set(REFLECT_CPP_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(REFLECT_CPP_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+
+set(REFLECT_CPP_ENABLE_CLANG_BACKEND OFF CACHE BOOL "" FORCE)
+set(REFLECT_CPP_ENABLE_GCC_BACKEND   OFF CACHE BOOL "" FORCE)
+set(REFLECT_CPP_ENABLE_LLVM_BACKEND  OFF CACHE BOOL "" FORCE)
+set(REFLECT_CPP_ENABLE_BUILTIN_BACKEND ON CACHE BOOL "" FORCE)
+
+set(BUILD_SHARED_LIBS ON CACHE BOOL "" FORCE)
+FetchContent_Declare(
+    reflect_cpp
+    GIT_REPOSITORY https://github.com/getml/reflect-cpp.git
+    GIT_TAG        v0.22.0
+)
+
+FetchContent_MakeAvailable(reflect_cpp)
+
+target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE reflect_cpp)
 
 include(GNUInstallDirs)
-install(TARGETS test-reflection-performance
+install(TARGETS ${CMAKE_PROJECT_NAME}
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
