@@ -1,9 +1,8 @@
-#include <iostream>
-
-using namespace std;
+#include "test.h"
 
 int main()
 {
-    cout << "Hello World!" << endl;
+    EmptyLib1::Test test;
+
     return 0;
 }
