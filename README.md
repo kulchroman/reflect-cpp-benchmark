@@ -1,6 +1,6 @@
 # reflect-cpp-benchmark
 
-A lightweight benchmark suite for reflect-cpp library with warious types.
+A lightweight benchmark suite for reflect-cpp library with various types.
 
 ## 📋 Overview
 
