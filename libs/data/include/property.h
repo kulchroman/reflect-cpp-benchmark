@@ -2,6 +2,13 @@
 
 #include "propertyentity.h"
 
+namespace rfl
+{
+template <typename T>
+struct Reflector;
+} // namespace rfl
+
+// add bench for this
 template <class TOption>
 class Property
 {
@@ -37,7 +44,7 @@ public:
     TOption value() const { return _property.value(); }
     void setValue(TOption value)
     {
-        if (_property.registers().isEmpty())
+        if (_property.registers().empty())
             return;
 
         _property.setValue(value);
@@ -83,6 +90,9 @@ private:
     {
         _state = s;
     }
+
+    template <typename T>
+    friend struct rfl::Reflector;
 
     State _state{ State::NoneValue };
     PropertyEntity<TOption> _property{ TOption{} };

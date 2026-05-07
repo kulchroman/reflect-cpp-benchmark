@@ -39,7 +39,7 @@ public:
     /*!
      * \brief getName return the property name
      */
-    std::string getName() const { return _name; }
+    const std::string &getName() const { return _name; }
 
 private:
     TOption _v;

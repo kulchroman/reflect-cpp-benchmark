@@ -1,23 +1,17 @@
 #pragma once
 
 #include "property.h"
+#include "/home/roman/repositories/reflect-cpp-benchmark/build/Clang_16_Desktop_Qt_6_5_3_GCC_64bit-Debug/_deps/reflect_cpp-src/include/rfl/Tuple.hpp"
 
-#include <tuple>
-
-namespace rfl
-{
-template <typename T>
-struct Reflector;
-} // namespace rfl
 
 template <typename... T>
 class PropertiesContainer
 {
 public:
-    using Properties = std::tuple<Property<T>...>;
+    using Properties = rfl::Tuple<Property<T>...>;
     template <size_t I>
-    using PropType = typename std::tuple_element_t<I, Properties>::Type;
-    using MakeIndexSequence = std::make_index_sequence<std::tuple_size_v<Properties>>;
+    using PropType = typename rfl::tuple_element<I, Properties>::type::Type;
+    using MakeIndexSequence = std::make_index_sequence<rfl::tuple_size_v<Properties>>;
     using Self = PropertiesContainer<T...>;
 
     using IsPropertiesContainer = std::true_type;
@@ -27,7 +21,7 @@ public:
     template <size_t I>
     PropType<I> propValue() const
     {
-        return std::get<I>(_properties).value();
+        return rfl::get<I>(_properties).value();
     }
 
     template <size_t I>
@@ -56,7 +50,7 @@ public:
 
     void clearPropAllRegs() { clearAllRegistersImpl(MakeIndexSequence{}); }
 
-    static constexpr size_t propSize() { return std::tuple_size_v<Properties>; }
+    static constexpr size_t propSize() { return rfl::tuple_size_v<Properties>; }
 
     template <size_t I>
     const Property<PropType<I>> &property() const
@@ -76,6 +70,6 @@ public:
         return std::get<I>(_properties).getName();
     }
 
-private:
+// private:
     Properties _properties;
 };
